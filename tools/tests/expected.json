@@ -1,0 +1,14 @@
+{
+  "format": "bluetime-1",
+  "device": "Technics EAH-AZ80",
+  "sessions": [
+    {
+      "start": 1767196200500,
+      "end": 1767198600500
+    },
+    {
+      "start": 1767247520222,
+      "end": 1767247830110
+    }
+  ]
+}

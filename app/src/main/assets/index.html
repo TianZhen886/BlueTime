@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:; form-action 'none'; base-uri 'none'">
+  <title>BlueTime · 蓝牙时光</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header class="row">
+    <h1><svg viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>BlueTime</h1>
+    <button id="help" class="glass circle" aria-label="记录说明与权限"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.5 1-1.5 1.25-1.5 2.5M12 16.5v.15"/></svg></button>
+    <button id="theme" class="glass circle" aria-label="切换深浅色">
+      <svg class="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 0 0 11 11Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
+  </header>
+  <div id="error" role="alert" hidden>无法获取记录。请在 BlueTime 应用中打开此页面。</div>
+  <section class="hero" id="hero">
+    <div class="row">
+      <button id="choose" aria-haspopup="dialog"><span id="device">蓝牙设备</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+      <span id="status" class="pill">正在读取</span>
+    </div>
+    <div id="summary">
+      <svg class="buds" viewBox="0 0 320 150" aria-hidden="true">
+        <defs>
+          <linearGradient id="shell" x2=".6" y2="1"><stop stop-color="#919daa"/><stop offset=".33" stop-color="#39404c"/><stop offset=".7" stop-color="#141821"/><stop offset="1" stop-color="#434d55"/></linearGradient>
+          <linearGradient id="metal" x2="1" y2=".4"><stop stop-color="#0b1017"/><stop offset=".43" stop-color="#818c98"/><stop offset=".69" stop-color="#323943"/><stop offset="1" stop-color="#171a22"/></linearGradient>
+          <g id="bud"><rect x="17" y="-26" width="42" height="38" rx="15" fill="#262930"/><rect x="48" y="-32" width="28" height="49" rx="14" fill="url(#shell)"/>
+            <path d="M-40 0Q-40-42 1-43Q44-43 45-13Q47 4 30 30Q3 61-28 34Q-42 23-40 0" fill="url(#shell)"/>
+            <circle cx="-5" r="36" fill="#10151e"/><circle cx="-5" r="33" fill="url(#metal)" stroke="#b7c4ce" stroke-width=".9"/><circle cx="-5" r="30" fill="url(#shell)"/><circle cx="31" cy="6" r="2.5" fill="#060811"/>
+          </g>
+        </defs>
+        <use href="#bud" transform="translate(85 77) rotate(-24)"/><use href="#bud" transform="translate(235 77) scale(-1 1) rotate(-24)"/>
+        <g id="brand" fill="white" font-family="Georgia" font-size="11" font-weight="bold" text-anchor="middle" style="display:none"><text transform="translate(81 82) rotate(-24)">Technics</text><text transform="translate(239 82) rotate(24)">Technics</text></g>
+      </svg>
+      <div id="welcome">
+        <h2>从第一次连接开始</h2>
+        <p id="welcome-hint" class="sub">允许访问附近设备后，BlueTime 可以在本机记录蓝牙耳机的连接和播放时间。</p>
+      </div>
+      <div id="live" hidden>
+        <div class="sub">今日连接时长</div>
+        <div class="metric" id="today"></div>
+        <div class="pair">
+          <div><small>今日播放</small><p id="played"></p></div>
+          <div><small>本次记录</small><p id="current"></p></div>
+        </div>
+        <p id="play-note" class="note" hidden>导入记录缺少播放时长，今日播放仅统计本机记录。</p>
+      </div>
+      <div class="automation">
+        <div>
+          <div id="auto-label">自动记录</div>
+          <div class="note" id="hint" role="status"></div>
+        </div>
+        <button id="resume" class="link" hidden>刷新服务</button>
+        <button id="toggle" role="switch" aria-checked="true" aria-labelledby="auto-label" aria-describedby="hint" disabled><span></span></button>
+      </div>
+      <button class="primary" id="grant" hidden>允许附近设备</button>
+      <button class="link" id="grant-settings" hidden>前往应用设置</button>
+    </div>
+  </section>
+  <div id="no-device" hidden>
+    <section><h2>选择要查看的设备</h2><p class="sub">在首页允许访问附近设备，然后连接蓝牙耳机。</p><button class="secondary" id="go-home">回到首页</button></section>
+  </div>
+  <div id="home" hidden>
+    <section>
+      <div class="row"><h2>近七天</h2><span class="sub" id="readout"></span></div>
+      <div class="plot" role="group" aria-label="每日连接时长"></div>
+    </section>
+  </div>
+  <div id="stats" hidden>
+    <section>
+      <div class="switch" aria-label="统计周期" role="group">
+        <button data-period="today">今日</button><button data-period="week">本周</button><button data-period="month">本月</button><button data-period="year">今年</button><button data-period="total">累计</button>
+      </div>
+      <div class="summary">
+        <div class="sub">记录的连接时长</div>
+        <div class="metric" id="period-duration"></div>
+      </div>
+      <div class="bar" aria-hidden="true"><div id="audible"></div><div id="silent"></div><div id="other"></div></div>
+      <div class="line"><span><i class="dot play"></i>音频播放</span><b id="period-play"></b></div>
+      <div class="line"><span><i class="dot idle"></i>空闲连接</span><b id="period-idle"></b></div>
+      <div id="imported-row" class="line"><span><i class="dot missing"></i>导入 · 播放未知</span><b id="period-import"></b></div>
+      <p class="note">音频播放按本机蓝牙音频流统计，包括音乐、视频和系统声音。佩戴时间可能不同。</p>
+    </section>
+    <section id="estimate" hidden>
+      <h2>含补录的估算</h2>
+      <div class="line"><span>手动补录</span><b id="estimate-base"></b></div>
+      <div class="line"><span>总计连接</span><b id="estimate-total"></b></div>
+      <p class="note">补录的时长只用于累计估算和成本计算。</p>
+    </section>
+  </div>
+  <div id="log" hidden>
+    <section>
+      <div class="row"><h2>连接记录</h2><button id="import" class="link"><svg viewBox="0 0 24 24"><path d="M12 3v11m-4-4 4 4 4-4M4 15v5h16v-5"/></svg>导入历史</button></div>
+      <div id="entries"></div>
+      <p class="note" id="log-note"></p>
+    </section>
+  </div>
+  <div id="profile" hidden>
+    <section>
+      <h2>设备档案</h2>
+      <form id="profile-form">
+        <label>购买日期<input type="date" id="date"></label>
+        <label>购买价格（元）<input type="number" inputmode="decimal" id="price" min="0" max="99999999" step=".01" placeholder="可选"></label>
+        <label>初始连接时长（小时）<input type="number" inputmode="decimal" id="initial" min="0" max="999999" step="any" placeholder="可选，支持小数"></label>
+        <p class="note">只补录没有记录的时长。此估算值不分摊到每日统计，导入历史后请检查是否重复。</p>
+        <div class="line"><span id="cost-label">每小时连接成本</span><b id="cost"></b></div>
+        <button type="submit" class="primary" id="save">保存档案</button>
+      </form>
+    </section>
+  </div>
+</main>
+<nav aria-label="主导航">
+  <button data-page="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 18V11a9 9 0 1 1 18 0v7M3 13h4v8H5q-2 0-2-3zM21 13h-4v8h2q2 0 2-3z"/></svg>首页</button>
+  <button data-page="stats"><svg viewBox="0 0 24 24"><path d="M4 20v-6m8 6V4m8 16V9" stroke-width="3"/></svg>统计</button>
+  <button data-page="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></svg>记录</button>
+  <button data-page="profile"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="15" height="18" rx="3"/><path d="M3 8h4m-4 8h4m3-8h6m-6 4h4"/></svg>档案</button>
+</nav>
+<div id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="row"><h2 id="sheet-title"></h2><button class="circle glass" aria-label="关闭" id="close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></svg></button></div>
+    <div id="picker" hidden>
+      <div id="devices"></div>
+      <button class="secondary" id="refresh">刷新设备</button>
+    </div>
+    <div id="guide" hidden>
+      <div class="line"><span>附近的设备</span><b id="permission"></b></div>
+      <div class="line"><span>蓝牙</span><b id="bluetooth"></b></div>
+      <div class="line"><span>通知</span><b id="notifications"></b></div>
+      <h3>如何持续记录</h3>
+      <p class="sub">自动记录默认开启。授权后，本机连接经典蓝牙音频设备时自动计时，断开后待机。多台设备分别统计，切换查看不影响计时。</p>
+      <p class="sub">在澎湃 OS 的应用设置中，建议允许通知、开启后台自启动，并将省电策略设为无限制。强行停止应用后需要重新打开 BlueTime。</p>
+      <p class="sub">关闭自动记录会暂停所有设备的计时。暂停期间的连接和播放无法自动补回。</p>
+      <p class="sub">数据保存在本机。卸载应用或清除应用数据会丢失档案和记录。</p>
+      <button id="settings" class="secondary">打开应用设置</button>
+    </div>
+    <div id="import-guide" hidden>
+      <p class="sub">选择电脑从本机蓝牙日志提取的 BlueTime 历史文件。仅有起止时间的完整区间才能计入连接时长，无法推断当时的播放时长。</p>
+      <button class="primary" id="pick-file">选择文件</button>
+    </div>
+    <div id="stop-guide" hidden>
+      <p class="sub">当前记录将在此刻结束。重新开启前，所有设备的连接和播放都不会计时。</p>
+      <button class="primary" id="cancel-stop">保持开启</button>
+      <button class="secondary" id="confirm-stop">关闭自动记录</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

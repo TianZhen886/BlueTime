@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="108" height="108" role="img">
+  <title>BlueTime</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#5130ca"/>
+      <stop offset=".5" stop-color="#1664df"/>
+      <stop offset="1" stop-color="#33cdbc"/>
+    </linearGradient>
+  </defs>
+  <rect width="108" height="108" rx="26" fill="url(#bg)"/>
+  <path d="M30,49v10M42,40v28M54,29v50M66,39v30M78,49v10" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+Bluetooth Status:
+  Bonded devices: 2
+    XX:XX:XX:XX:12:34(Public ) => XX:XX:XX:XX:12:34(Public ) [ DUAL ] [0x240404] [Pairing Algorithm BR/EDR: N/A LE: N/A] [ACL BR/EDR:Y LE:N] [ Encryption status(BR/EDR): EncryptionStatus{keySize=16, algorithm=1] LE: N/A] Technics EAH-AZ80
+        [BR/EDR UUIDs]: 00001101-0000-1000-8000-00805f9b34fb
+        [BR/EDR UUIDs]: 00001108-0000-1000-8000-00805f9b34fb
+        [LE UUIDs]: 0000180f-0000-1000-8000-00805f9b34fb
+                    00001810-0000-1000-8000-00805f9b34fb
+    XX:XX:XX:XX:56:78 [ DUAL ] [0x240404] Technics EAH-AZ40
+
+Connection Events:
+  01-02 12:30:20.222 CLASSICAL-CONNECTED     XX:XX:XX:XX:12:34 Technics   status = Success
+  01-02 12:29:12.201 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Page Timeout
+  01-02 12:29:09.888 CLASSICAL-CONNECTED     XX:XX:XX:XX:12:34 Technics   status = Success
+  01-01 14:10:30.110 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Remote User Terminated Connection
+  01-01 14:10:30.110 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Remote User Terminated Connection
+  01-01 14:06:40.000 LE-DISCONNECTED         XX:XX:XX:XX:12:34 Technics   status = Success
+  01-01 14:05:20.222 CLASSICAL-CONNECTED     XX:XX:XX:XX:12:34 Technics   status = Success
+  01-01 14:05:20.222 CLASSICAL-CONNECTED     XX:XX:XX:XX:12:34 Technics   status = Success
+  01-01 00:30:00.500 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Local Terminated Connection
+  01-01 00:20:00.420 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:56:78 Technics   status = Local Terminated Connection
+  12-31 23:59:00.000 CLASSICAL-CONNECTED     XX:XX:XX:XX:56:78 Technics   status = Success
+  12-31 23:50:00.500 CLASSICAL-CONNECTED     XX:XX:XX:XX:12:34 Technics   status = Success
+  12-31 23:20:00.100 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Local Terminated Connection
+Other Events:
+  01-02 13:30:12.000 CLASSICAL-DISCONNECTED  XX:XX:XX:XX:12:34 Technics   status = Local Terminated Connection

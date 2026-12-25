@@ -1,0 +1,10 @@
+**/build/
+local.properties
+.gradle/
+.idea/
+*.jks
+*.keystore
+*.apk
+*.idsig
+BlueTime-*.json
+
